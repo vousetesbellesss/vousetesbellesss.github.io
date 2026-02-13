@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UX Designer Portfolio - From Customer Service to User Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Lato:wght@300;400;700&family=Allura&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --old-money-beige: #E8DCC4;
+            --old-rose: #C4969E;
+            --dark-gray: #3A3A3A;
+            --lighter-gray: #5A5A5A;
+            --cream-white: #F5F0E8;
+            --accent-gold: #B8956A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--cream-white);
+            color: var(--dark-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--old-rose);
+            color: white;
+            padding: 8px;
+            text-decoration: none;
+            z-index: 100;
+            border-radius: 0 0 4px 0;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--old-money-beige) 0%, var(--cream-white) 100%);
+            padding: 2rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(196, 150, 158, 0.2);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Allura', cursive;
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--dark-gray);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--lighter-gray);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--old-rose);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a:focus::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus {
+            color: var(--old-rose);
+            outline: none;
+        }
+
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 8rem 5% 6rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            animation: fadeIn 0.8s ease-out 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 300;
+            color: var(--dark-gray);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h1 strong {
+            font-weight: 600;
+            color: var(--old-rose);
+            display: block;
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: var(--lighter-gray);
+            margin-bottom: 2rem;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+        }
+
+        .hero-description {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--lighter-gray);
+            margin-bottom: 3rem;
+        }
+
+        .bubble-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 2rem;
+            background: rgba(196, 150, 158, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(196, 150, 158, 0.3);
+            border-radius: 50px;
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(196, 150, 158, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bubble-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(196, 150, 158, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .bubble-btn:hover::before,
+        .bubble-btn:focus::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .bubble-btn:hover,
+        .bubble-btn:focus {
+            background: rgba(196, 150, 158, 0.25);
+            border-color: rgba(196, 150, 158, 0.5);
+            box-shadow: 0 8px 30px rgba(196, 150, 158, 0.2);
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        .bubble-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .bubble-btn-primary {
+            background: linear-gradient(135deg, var(--old-rose) 0%, rgba(196, 150, 158, 0.8) 100%);
+            border-color: var(--old-rose);
+            color: white;
+        }
+
+        .bubble-btn-primary:hover,
+        .bubble-btn-primary:focus {
+            background: linear-gradient(135deg, rgba(196, 150, 158, 0.9) 0%, var(--old-rose) 100%);
+            box-shadow: 0 8px 30px rgba(196, 150, 158, 0.3);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 500px;
+            animation: fadeIn 0.8s ease-out 0.6s both;
+        }
+
+        .visual-card {
+            position: absolute;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(58, 58, 58, 0.1);
+            border: 1px solid rgba(196, 150, 158, 0.2);
+        }
+
+        .visual-card-1 {
+            top: 0;
+            left: 0;
+            width: 280px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .visual-card-2 {
+            bottom: 50px;
+            right: 0;
+            width: 260px;
+            animation: float 6s ease-in-out infinite 2s;
+        }
+
+        .visual-card-3 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            background: linear-gradient(135deg, var(--old-money-beige) 0%, var(--cream-white) 100%);
+            animation: float 6s ease-in-out infinite 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(2deg);
+            }
+        }
+
+        .card-stat {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--old-rose);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-label {
+            font-size: 0.9rem;
+            color: var(--lighter-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .about {
+            background: linear-gradient(180deg, var(--cream-white) 0%, var(--old-money-beige) 100%);
+            padding: 8rem 5%;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .profile-photo-container {
+            position: relative;
+        }
+
+        .profile-photo {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(58, 58, 58, 0.15);
+            border: 3px solid var(--old-money-beige);
+        }
+
+        .profile-photo-frame {
+            position: absolute;
+            inset: -10px;
+            border: 1px solid var(--old-rose);
+            border-radius: 12px;
+            opacity: 0.3;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--lighter-gray);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .about-highlight {
+            color: var(--old-rose);
+            font-weight: 600;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(196, 150, 158, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(196, 150, 158, 0.15);
+        }
+
+        .skill-title {
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-desc {
+            font-size: 0.9rem;
+            color: var(--lighter-gray);
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 8rem 5%;
+            background: var(--cream-white);
+        }
+
+        .projects-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(196, 150, 158, 0.2);
+            transition: all 0.4s ease;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .project-card:nth-child(1) { animation-delay: 0.1s; }
+        .project-card:nth-child(2) { animation-delay: 0.2s; }
+        .project-card:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(196, 150, 158, 0.2);
+        }
+
+        .project-image {
+            height: 200px;
+            background: linear-gradient(135deg, #7BA574 0%, #A8C69F 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-image-2 {
+            background: linear-gradient(135deg, #4A7C8C 0%, #7BA8B8 100%);
+        }
+
+        .project-image-3 {
+            background: linear-gradient(135deg, #D4915E 0%, #E8B088 100%);
+        }
+
+        .project-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 8s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(30%, 30%);
+            }
+        }
+
+        .project-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            backdrop-filter: blur(10px);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 0.8rem;
+        }
+
+        .project-description {
+            color: var(--lighter-gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+        }
+
+        .tag {
+            background: rgba(196, 150, 158, 0.1);
+            color: var(--old-rose);
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            border: 1px solid rgba(196, 150, 158, 0.2);
+        }
+
+        .project-btn {
+            width: 100%;
+            justify-content: center;
+            padding: 0.8rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .contact {
+            background: linear-gradient(135deg, var(--old-money-beige) 0%, var(--cream-white) 100%);
+            padding: 8rem 5%;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-description {
+            font-size: 1.2rem;
+            color: var(--lighter-gray);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            background: var(--dark-gray);
+            color: var(--old-money-beige);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--old-money-beige);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover,
+        .footer-links a:focus {
+            color: var(--old-rose);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 968px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 4rem 5%;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-photo-container {
+                max-width: 300px;
+                margin: 0 auto 2rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .bubble-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-buttons,
+            .contact-buttons {
+                flex-direction: column;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        *:focus-visible {
+            outline: 2px solid var(--old-rose);
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <header>
+        <nav role="navigation" aria-label="Main navigation">
+            <a href="#" class="logo" aria-label="Home">Karen Fe Dagaas</a>
+            <ul class="nav-links">
+                <li><a href="#about-me">About Me</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="hero" aria-labelledby="hero-heading">
+            <div class="hero-content">
+                <h1 id="hero-heading">
+                    Designing with <strong>Empathy</strong>
+                </h1>
+                <p class="hero-tagline">Informed by Experience</p>
+                <p class="hero-description">
+                    With over a decade spent listening to users, solving their problems, and understanding their frustrations across tech, healthcare, and service industries, I bring a unique perspective to UX design. My background spans from supporting users of digital paper tablets at reMarkable to helping healthcare providers navigate complex systems at UnitedHealth Group. This experience taught me that great design isn't just about aesthetics—it's about truly understanding people's needs and creating solutions that work.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="bubble-btn bubble-btn-primary">
+                        <span>View My Work</span>
+                    </a>
+                    <a href="#contact" class="bubble-btn">
+                        <span>Let's Connect</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="visual-card visual-card-1">
+                    <div class="card-stat">10+</div>
+                    <div class="card-label">Years Experience</div>
+                </div>
+                <div class="visual-card visual-card-2">
+                    <div class="card-stat">49.5M</div>
+                    <div class="card-label">Users Served</div>
+                </div>
+                <div class="visual-card visual-card-3">
+                    <div class="card-stat">∞</div>
+                    <div class="card-label">Insights Gained</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about-me" class="about" aria-labelledby="about-heading">
+            <div class="about-container">
+                <h2 id="about-heading" class="section-title">About Me</h2>
+                <div class="about-content">
+                    <div class="profile-photo-container">
+                        <div class="profile-photo-frame"></div>
+                        <img src="profile-photo.jpg" alt="Karen Fe Dagaas - UX Designer" class="profile-photo" />
+                    </div>
+                    <div class="about-text-wrapper">
+                        <div class="about-text">
+                        <p>
+                            My journey into UX design began not in a design studio, but on the front lines of customer service. Every support ticket, every frustrated call, every moment of user confusion became a lesson in <span class="about-highlight">human-centered problem solving</span>.
+                        </p>
+                        <p>
+                            Working across industries, from digital products at reMarkable to healthcare systems at UnitedHealth Group, I've witnessed firsthand how design decisions ripple through to real people's daily lives. As a <span class="about-highlight">mother of three</span>, I bring a unique perspective on how products fit into the chaos of everyday life. I've experienced the frustration of poorly designed apps while juggling kids, the relief of intuitive interfaces when time is scarce, and the importance of accessibility when you're multitasking through parenthood.
+                        </p>
+                        <p>
+                            I've heard the pain points, celebrated the wins, and most importantly, learned to listen deeply to what users actually need versus what they say they want. This foundation in customer empathy now informs every wireframe I sketch, every prototype I build, and every user test I conduct. Good UX is about understanding real people with real problems and creating solutions that actually fit their lives.
+                        </p>
+                    </div>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-title">User Research</div>
+                            <div class="skill-desc">Deep understanding of user needs through years of direct interaction</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-title">Empathy-Driven Design</div>
+                            <div class="skill-desc">Designing solutions based on real user pain points</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-title">Problem Solving</div>
+                            <div class="skill-desc">10+ years of resolving complex user challenges</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-title">Cross-Industry Insight</div>
+                            <div class="skill-desc">Experience in tech, healthcare, telecom, and service sectors</div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="projects" aria-labelledby="projects-heading">
+            <div class="projects-container">
+                <h2 id="projects-heading" class="section-title">Projects</h2>
+                <div class="projects-grid">
+                    <article class="project-card">
+                        <div class="project-image">
+                            <img src="Thumbnail.png" alt="Conservation International Design System" style="width: 100%; height: 100%; object-fit: cover;" />
+                            <div class="project-tag">Design System</div>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Conservation International - Design System</h3>
+                            <p class="project-description">
+                                Developed a comprehensive design system for Conservation International, creating consistent UI components, patterns, and guidelines to support their environmental conservation initiatives across digital platforms.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">Design System</span>
+                                <span class="tag">UI Components</span>
+                                <span class="tag">Figma</span>
+                                <span class="tag">Documentation</span>
+                            </div>
+                            <a href="case-study-conservation-complete.html" class="bubble-btn project-btn">
+                                <span>View Case Study</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-image project-image-2">
+                            <div class="project-tag">Supply Chain</div>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Sea Supply Manager</h3>
+                            <p class="project-description">
+                                Designed an intuitive supply chain management platform for maritime operations, streamlining inventory tracking, order management, and supplier coordination for sea-based logistics teams.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">UX Research</span>
+                                <span class="tag">Enterprise Design</span>
+                                <span class="tag">Dashboard</span>
+                                <span class="tag">Workflow</span>
+                            </div>
+                            <a href="#contact" class="bubble-btn project-btn">
+                                <span>View Case Study</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-image project-image-3">
+                            <div class="project-tag">Food Tech</div>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Flavour Fusion</h3>
+                            <p class="project-description">
+                                Created a delightful user experience for a recipe discovery and meal planning application, helping home cooks explore diverse cuisines and create personalized cooking experiences.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">Mobile App</span>
+                                <span class="tag">User Research</span>
+                                <span class="tag">Prototyping</span>
+                                <span class="tag">Visual Design</span>
+                            </div>
+                            <a href="#contact" class="bubble-btn project-btn">
+                                <span>View Case Study</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact" aria-labelledby="contact-heading">
+            <div class="contact-container">
+                <h2 id="contact-heading" class="section-title">Let's Create Together</h2>
+                <p class="contact-description">
+                    I'm always interested in hearing about new projects and opportunities where I can apply my unique blend of customer service expertise and UX design passion to create meaningful user experiences.
+                </p>
+                <div class="contact-buttons">
+                    <a href="/cdn-cgi/l/email-protection#99f1fcf5f5f6d9fce1f8f4e9f5fcb7faf6f4" class="bubble-btn bubble-btn-primary">
+                        <span>Email Me</span>
+                    </a>
+                    <a href="https://linkedin.com/in/karenfedagaas" class="bubble-btn" target="_blank" rel="noopener noreferrer">
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://www.behance.net/karendagaas" class="bubble-btn" target="_blank" rel="noopener noreferrer">
+                        <span>Behance</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <div class="footer-content">
+            <ul class="footer-links">
+                <li><a href="#about-me">About Me</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <p class="copyright">&copy; 2026 UX Designer Portfolio. Designed with empathy.</p>
+    
